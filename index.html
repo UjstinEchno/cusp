@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cusp · The Ear Wants to Name Flowers</title>
+<meta name="description" content="One sound word's uses laid out as a full-screen listening score on a pale halftone ground, one staff per sense along a metaphor mix knob from dry to wet, with a soft thermal heat map of where the uses pile up. Choices float in a panel on the left, the sentences at the knob on the right, and the ground colour can be switched. Also: catastrophe theory cusp, word sense viewer.">
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* Cusp map, garden score version (8 Dec 2026). Justin Enoch, The Ear Wants to Name Flowers.
+   VOICE: a listening score for one word; abstract but readable; a little playful (dry and wet, mixing metaphors).
+   IDEA: meaning as terrain. Thom's cusp is the ground; each idea of sound is a conceptual metaphor (SOUND IS A WAVE…);
+   the dial is a mix knob, dry to wet; a word's uses sit on one staff per sense and trade places as the mix gets wetter.
+   COLOUR and TYPE: the bird-cover blue; paper colour for marks and lines; yellow for the sense nearest the sound words;
+   Old Round for everything, Hover when touched; Old Standard TT for sentences on paper slips.
+   LAYOUT: one column, read top to bottom in six steps: question, terrain, word, senses, mixing metaphors, the score, the sentences;
+   everything else folded under "More".
+   HEAT (7 Dec 2026, after Chia Amisola's garden): the score read by a thermal camera. Where uses pile up the field burns,
+   drawn as halftone dots: cold blue, cyan, green, yellow, pink, white-hot. A cusp shows as two hot spots trading staffs.
+   GARDEN SCORE (8 Dec 2026): the design of the garden-score map: the score fills the screen on a halftone ground
+   (six grounds to choose from), the choices float on the left, the sentences on the right, the title as a small label. */
+@font-face{font-family:"Old Round";src:url(fonts/old-round.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Old Round Hover";src:url(fonts/old-round-hover.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Old Round Faded";src:url(fonts/old-round-nonselect.ttf) format("truetype");font-display:swap}
+:root{color-scheme:dark;--blue:#1b3a8c;--pale:#efe9dc;--mute:rgba(239,233,220,.66);--line:rgba(239,233,220,.3);--s0:#f6c628;--s1:#efe9dc;--s2:#8fb0ee;
+--paper:#f3efe4;--ink:#13234f;--inkm:#5d6584;--p0:#d49a00;--p1:#13234f;--p2:#6f8fd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:var(--pale);font:17px/1.5 "Old Round","Old Standard TT",serif;overflow-x:clip}
+.wrap{max-width:none;margin:0;padding:0 max(2.5vw,16px)}
+.poster{display:grid;grid-template-columns:auto auto minmax(0,1fr);padding-top:clamp(18px,3vw,36px);align-items:stretch}
+.poster>div{padding:0 22px;border-left:1px solid var(--line)}.poster>div:first-child{padding-left:0;border:0}
+.who{font-size:17px;color:var(--mute);max-width:11em;line-height:1.25}
+h1,.ghost{font:400 clamp(40px,5.2vw,80px)/.9 "Old Round","Old Standard TT",serif;margin:0;letter-spacing:-.01em;white-space:nowrap}
+h1:hover{font-family:"Old Round Hover","Old Standard TT",serif}
+.tcell{display:grid;align-content:start}.tcell>*{grid-area:1/1}.ghost{visibility:hidden;pointer-events:none}
+.q{font-size:clamp(19px,2vw,26px);line-height:1.2;margin:0}
+.q small{display:block;font-size:15px;color:var(--mute);margin-top:8px;line-height:1.35;max-width:52ch}
+section{margin-top:34px;padding-top:12px;border-top:1px solid var(--line)}
+.step{display:flex;gap:14px;align-items:baseline;margin:0 0 10px}
+.step b{font:400 15px "Old Round Hover","Old Round",serif;color:var(--blue);background:var(--pale);padding:1px 8px}
+.step h2{font:400 24px/1.1 "Old Round","Old Standard TT",serif;margin:0}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 10px}
+.terrain{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center}
+.terrain svg{width:100%;height:auto;display:block}
+.terrain p{margin:0 0 10px;max-width:56ch}
+.cite{font-size:14px;color:var(--mute)}
+details.terrain-more summary{cursor:pointer;color:var(--mute);font-size:15px;min-height:32px}
+.words{display:flex;flex-wrap:wrap;gap:2px 18px}
+.words button{font:22px "Old Round","Old Standard TT",serif;color:var(--pale);background:transparent;border:0;border-bottom:2px solid transparent;padding:2px 0;min-height:40px;cursor:pointer}
+.words button small{color:var(--mute);font-size:13px}
+.words button:hover{font-family:"Old Round Hover","Old Round",serif}
+.words button{padding:6px 14px;border-radius:47% 53% 40% 60%/55% 42% 58% 45%}
+.words button[aria-pressed=true]{border-bottom-color:transparent;color:#13234f;font-family:"Old Round Hover","Old Round",serif;background:radial-gradient(closest-side,#fff4f8 0%,#ffb3d1 30%,#ffd447 52%,#62cf72 70%,#39b3e6 86%,rgba(57,179,230,0) 100%)}
+.words button[aria-pressed=true] small{color:#13234f}
+.use:first-child{background:#f6ef3b}
+.senses{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.sense{border:1px solid var(--line);padding:10px 12px}
+.sense h3{font:400 18px "Old Round Hover","Old Round",serif;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.sense h3 i{width:26px;height:6px;display:inline-block;flex:none}
+.sense p{margin:0;color:var(--mute);font-size:15px}
+.mets{display:flex;flex-wrap:wrap;gap:8px}
+.mets button{font:15px "Old Round","Old Standard TT",serif;letter-spacing:.04em;color:var(--pale);background:transparent;border:1px solid var(--pale);padding:4px 12px;min-height:40px;cursor:pointer;text-align:left}
+.mets button small{display:block;font-size:12px;letter-spacing:0;color:var(--mute)}
+.mets button:hover{font-family:"Old Round Hover","Old Round",serif}
+.mets button[aria-pressed=true]{background:var(--pale);color:var(--blue)}.mets button[aria-pressed=true] small{color:var(--blue)}
+.knob{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;margin-top:14px}
+.knob label{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.knob input{accent-color:var(--s0);min-height:40px;width:100%}
+.knob span{font-size:15px}
+.second{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px;font-size:15px;color:var(--mute)}
+select{font:16px "Old Round","Old Standard TT",serif;color:var(--pale);background:transparent;border:1px solid var(--pale);border-radius:0;min-height:40px;padding:0 10px;max-width:100%}
+select option,select optgroup{background:var(--blue)}
+.second input{accent-color:var(--s2);min-height:40px;flex:1 1 260px}
+.second input:disabled{opacity:.35}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--s0);outline-offset:2px}
+.score{position:relative;height:clamp(500px,64vh,780px);margin-top:6px}.score canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.score svg text{paint-order:stroke;stroke:#1b3a8c;stroke-width:4px;stroke-linejoin:round}.score svg{position:absolute;inset:0;width:100%;height:100%;font-family:"Old Round","Old Standard TT",serif;cursor:ew-resize}
+.stats{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:8px;font-size:14px;color:var(--mute)}
+.stats b{font:400 28px/1.1 "Old Round Hover","Old Round",serif;display:block;color:var(--pale)}
+.use{font:18px/1.55 "Old Standard TT",Georgia,serif;padding:10px 14px;border-left:6px solid;margin:10px 0;background:var(--paper);color:var(--ink);overflow-wrap:anywhere;max-width:880px}
+.use em{font-style:italic;font-weight:700}
+.use small{display:block;color:var(--inkm);font:13px "Old Round","Old Standard TT",serif;margin-top:4px}
+.btn{font:15px "Old Round","Old Standard TT",serif;color:var(--pale);background:transparent;border:1px solid var(--pale);padding:0 14px;min-height:40px;cursor:pointer}
+.btn:hover{font-family:"Old Round Hover","Old Round",serif}
+details.more{margin-top:34px;border-top:1px solid var(--line);padding-top:10px}
+details.more>summary{font:400 22px "Old Round","Old Standard TT",serif;cursor:pointer;min-height:40px}
+.mgrid{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:end;margin-top:10px}
+.grp{display:flex;flex-direction:column;gap:5px}.grp>span{font-size:14px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--pale)}
+.seg button{font:15px "Old Round","Old Standard TT",serif;background:transparent;color:var(--pale);border:0;padding:0 12px;min-height:40px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--pale)}.seg button:hover{font-family:"Old Round Hover","Old Round",serif}
+.seg button[aria-pressed=true]{background:var(--pale);color:var(--blue)}
+.chk{display:flex;gap:6px;align-items:center;min-height:40px;font-size:15px}.chk input{width:18px;height:18px;accent-color:var(--pale)}
+.note{font-size:15px;color:var(--mute);margin:30px 0 40px;max-width:900px}
+@media(max-width:860px){.terrain{grid-template-columns:minmax(0,1fr)}.poster{grid-template-columns:auto minmax(0,1fr)}.poster>div:nth-child(3){grid-column:1/-1;border:0;padding:14px 0 0}.score{height:440px}}
+.bench{display:grid;grid-template-columns:clamp(280px,22vw,340px) minmax(0,1fr);gap:30px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);align-items:start}
+.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:18px;padding:2px 6px 10px 0}
+.panel h3{font:400 14px "Old Round","Old Standard TT",serif;color:var(--mute);margin:0 0 6px}.panel h3 span{font-size:12px}
+.panel .words{gap:0 4px}.panel .words button{font-size:18px;min-height:34px;padding:3px 10px}.panel .words button small{font-size:11px}
+.panel .mets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.panel .mets button{font-size:15px;letter-spacing:0;padding:3px 10px;min-height:44px}
+.panel .mets button small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.panel .knob{margin-top:0;grid-template-columns:auto minmax(0,1fr) auto}
+.panel .second{margin-top:0;flex-direction:column;align-items:stretch;gap:6px}.panel .second select{width:100%}
+.sk{display:flex;gap:10px;align-items:center}.sk input{flex:1 1 auto;accent-color:var(--s2);min-height:40px}.sk input:disabled{opacity:.35}
+.scorecol .senses{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:4px}
+.scorecol .sense{padding:6px 10px}.scorecol .sense h3{font-size:15px}.scorecol .sense p{font-size:13px}
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none;overflow:visible}}
+html[data-ground=paper]{color-scheme:light;--blue:#efeee9;--pale:#141414;--mute:#5f5e59;--line:rgba(20,20,20,.2);--dot:#1d1d1b;--dotop:.55;--chip:#fff;--chipline:#d6d5cf;--far:#cccac2;--s0:#e0307a;--s1:#141414;--s2:#5f5e59}
+html[data-ground=blush]{color-scheme:light;--blue:#f2dcd6;--pale:#2a1414;--mute:#6d5450;--line:rgba(42,20,20,.2);--dot:#3a1d1d;--dotop:.4;--chip:#fff6f3;--chipline:#e2c5be;--far:#e0c4bd;--s0:#d0256c;--s1:#2a1414;--s2:#6d5450}
+html[data-ground=sky]{color-scheme:light;--blue:#dbe6f1;--pale:#12233f;--mute:#4c5b74;--line:rgba(18,35,63,.2);--dot:#12233f;--dotop:.4;--chip:#f5f9fd;--chipline:#b9c9dc;--far:#c3d2e3;--s0:#e0307a;--s1:#12233f;--s2:#4c5b74}
+html[data-ground=blue]{color-scheme:dark;--blue:#1b3a8c;--pale:#efe9dc;--mute:#c9cbd6;--line:rgba(239,233,220,.28);--dot:#efe9dc;--dotop:.22;--chip:rgba(239,233,220,.08);--chipline:rgba(239,233,220,.45);--far:#2c4fa8;--s0:#ff6fae;--s1:#efe9dc;--s2:#c9cbd6}
+html[data-ground=moss]{color-scheme:dark;--blue:#24392f;--pale:#eef0e4;--mute:#b4bca8;--line:rgba(238,240,228,.22);--dot:#eef0e4;--dotop:.18;--chip:rgba(238,240,228,.07);--chipline:rgba(238,240,228,.35);--far:#344c40;--s0:#ff6fae;--s1:#eef0e4;--s2:#b4bca8}
+html[data-ground=night]{color-scheme:dark;--blue:#131312;--pale:#ece9e2;--mute:#a19e96;--line:rgba(236,233,226,.2);--dot:#ece9e2;--dotop:.18;--chip:rgba(236,233,226,.06);--chipline:rgba(236,233,226,.3);--far:#2a2a28;--s0:#ff6fae;--s1:#ece9e2;--s2:#a19e96}
+/* garden score layout */
+html{background:var(--blue);transition:background .3s}html,body{height:100%;overflow:hidden}body{background:transparent!important}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,var(--dot) 0 1.1px,transparent 1.6px);background-size:6px 6px;opacity:calc(var(--dotop)*.8);
+ -webkit-mask-image:radial-gradient(ellipse 30% 24% at 12% 18%,#000,transparent),radial-gradient(ellipse 26% 32% at 90% 82%,#000,transparent),radial-gradient(ellipse 30% 12% at 50% 98%,#000,transparent);
+ mask-image:radial-gradient(ellipse 30% 24% at 12% 18%,#000,transparent),radial-gradient(ellipse 26% 32% at 90% 82%,#000,transparent),radial-gradient(ellipse 30% 12% at 50% 98%,#000,transparent)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid var(--chipline);margin-right:7px;vertical-align:-1px}
+body{--L:14px;--R:14px}body.opt-open{--L:362px}body.sent-open{--R:404px}
+body .score{position:fixed!important;top:96px;bottom:66px;left:var(--L);right:var(--R);height:auto!important;margin:0;z-index:1;transition:left .25s,right .25s}
+.score svg text{paint-order:stroke;stroke:var(--blue)!important;stroke-width:4px;stroke-linejoin:round}
+.title{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:3;background:var(--chip);border:1px solid var(--chipline);padding:7px 24px 9px;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html[data-ground=paper] .title,html[data-ground=blush] .title,html[data-ground=sky] .title{background:#fff}
+.title span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.title h1{font:400 30px/1.05 "Old Round Hover","Old Round",serif;margin:2px 0 0;white-space:nowrap}
+.pill{position:fixed;z-index:4;font:15px "Old Round","Old Standard TT",serif;color:var(--pale);background:var(--chip);border:1px solid var(--chipline);border-radius:22px;min-height:44px;padding:0 20px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+button.pill{cursor:pointer}button.pill[aria-expanded=true]{background:var(--pale);color:var(--blue);border-color:var(--pale)}
+.pill.tl{top:14px;left:14px}.pill.tr{top:14px;right:14px}
+body .stats.pill{left:50%;transform:translateX(-50%);bottom:14px;margin:0;font-size:13px;color:var(--mute);gap:6px 20px;white-space:nowrap;min-height:40px}
+.stats.pill b{display:inline;font:400 18px "Old Round Hover","Old Round",serif;color:var(--pale);margin-right:5px}
+#bar{position:fixed;top:70px;left:14px;bottom:14px;width:min(334px,calc(100vw - 28px));z-index:3;padding:16px 16px 18px;overflow:auto;border:1px solid var(--chipline);border-radius:14px;
+ background:color-mix(in srgb,var(--blue) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:16px}
+#bar h3{font:400 14px "Old Round","Old Standard TT",serif;color:var(--mute);margin:0 0 6px}#bar h3 span{font-size:12px}
+#bar .words{gap:0 2px}#bar .words button{font-size:18px;min-height:34px;padding:3px 10px;color:var(--pale)}#bar .words button small{font-size:11px;color:var(--mute)}
+.words button[aria-pressed=true]{color:#13234f!important}.words button[aria-pressed=true] small{color:#13234f!important}
+#bar .senses{display:flex;flex-direction:column;gap:6px}#bar .sense{border:1px solid var(--chipline);padding:6px 10px;border-radius:8px}#bar .sense h3{font-size:14px;color:var(--pale);margin:0 0 2px}#bar .sense p{font-size:12.5px;color:var(--mute)}
+#bar .mets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#bar .mets button{font-size:15px;letter-spacing:0;padding:3px 10px;min-height:44px;color:var(--pale);border:1px solid var(--chipline);border-radius:10px;background:var(--chip)}
+#bar .mets button small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+#bar .mets button[aria-pressed=true]{background:var(--pale);color:var(--blue);border-color:var(--pale)}#bar .mets button[aria-pressed=true] small{color:var(--blue)}
+#bar .knob{margin:0;grid-template-columns:auto minmax(0,1fr) auto}#bar .knob label{color:var(--mute)}
+#bar .knob input{accent-color:var(--s0)}
+#bar .second{margin:0;flex-direction:column;align-items:stretch;gap:6px;color:var(--mute)}#bar .second select{width:100%}
+body .seg{border:0;gap:6px}body .seg button,body .seg button+button{border:1px solid var(--chipline);border-radius:22px;background:var(--chip);color:var(--pale);padding:0 14px;min-height:38px}
+body .seg button[aria-pressed=true]{background:var(--pale);color:var(--blue);border-color:var(--pale)}
+select{border:1px solid var(--chipline)!important;border-radius:22px!important;background:var(--chip)!important;color:var(--pale)!important;padding:0 16px!important}select option,select optgroup{background:#fff;color:#141414}
+#bar details summary{cursor:pointer;color:var(--mute);min-height:32px;font-size:15px}#bar details p{font-size:14px;line-height:1.45;margin:6px 0;color:var(--pale)}#bar details .cite{color:var(--mute);font-size:13px}
+#bar .mgrid{flex-direction:column;align-items:stretch;gap:12px}#bar .chk{color:var(--pale)}#bar .stats{margin-top:8px}#bar .stats b{color:var(--pale)}
+#bar details svg{width:100%;height:auto;margin:8px 0}
+.sentwrap{position:fixed;top:70px;right:14px;bottom:14px;width:min(380px,calc(100vw - 28px));z-index:3;overflow:auto;border-radius:14px;border:1px solid var(--chipline);
+ background:color-mix(in srgb,var(--blue) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 14px 18px}
+.sentwrap h2{font:400 20px "Old Round","Old Standard TT",serif;margin:2px 0 8px;color:var(--pale)}
+.sentwrap .use{font-size:16px;margin:8px 0;background:var(--paper);color:#13234f}.sentwrap .use:first-child{background:#f6ef3b}
+.sentwrap .btn{color:var(--pale);border-color:var(--chipline);border-radius:22px;background:var(--chip)}
+#bar[hidden],.sentwrap[hidden]{display:none!important}
+.use .wait{color:var(--inkm);letter-spacing:.2em}
+@media(max-width:900px){body.opt-open,body.sent-open{--L:14px;--R:14px}.stats.pill{display:none!important}.title h1{font-size:22px}.title span{display:none}}
+</style>
+</head>
+<body>
+<div class="score"><canvas id="heatc" aria-hidden="true"></canvas><svg id="plot" role="img" aria-label="The score: each use by sense along the metaphor mix"></svg></div>
+<header class="title"><span>The Ear Wants to Name Flowers · cusp</span><h1 id="title">tone</h1><span class="ghost" id="ghost" aria-hidden="true" hidden></span></header>
+<button class="pill tl" id="optbtn" type="button" aria-expanded="true" aria-controls="bar">Choose</button>
+<button class="pill tr" id="sentbtn" type="button" aria-expanded="true" aria-controls="sentwrap">Sentences</button>
+<div id="bar" aria-label="Choose">
+  <div><h3>Word <span>(uses in the library)</span></h3><div class="words" id="words" role="group" aria-label="Word"></div></div>
+  <div><h3>Metaphor of sound</h3><div class="mets" id="mets" role="group" aria-label="Metaphor"></div></div>
+  <div class="knob"><label for="dial" id="dlab">Mix: SOUND IS A WAVE</label><span>dry</span><input type="range" id="dial" min="0" max="1" step="0.01" value="0.5"><span>wet</span></div>
+  <div class="second"><span>Mix in a second metaphor</span><select id="m2" aria-label="Second metaphor"></select><div class="sk"><span>dry</span><input type="range" id="dial2" min="0" max="1" step="0.01" value="0.85" aria-label="Second metaphor mix" disabled><span>wet</span></div></div>
+  <div><h3>Score view</h3><div class="seg" id="sview"></div></div>
+  <div><h3>Its two senses</h3><div class="senses" id="senses"></div></div>
+  <div><h3>Ground</h3><div class="seg" id="grounds"></div></div>
+  <details class="more"><summary>More</summary>
+    <div class="mgrid">
+      <div class="grp"><span>Which books</span><select id="books" aria-label="Which books"></select></div>
+      <div class="grp" id="readg"><span>Which reader sorts the senses</span><div class="seg" id="reader"></div></div>
+      <div class="grp"><span>Senses</span><div class="seg" id="k"></div></div>
+      <label class="chk"><input type="checkbox" id="split"> one share line per genre</label>
+      <label class="chk"><input type="checkbox" id="heat" checked> heat map (off: clouds)</label>
+    </div>
+    <div class="stats" id="stats2"></div>
+    <p>Your library: our own model, trained on these books, reads the 5 words on each side of a use. General English (BERT): a general model that reads the whole sentence. The mix knob: how near the 7 sentences around a use sit to the metaphor's words, ranked among that word's uses (0 = driest, 1 = wettest). The band: uses within 10 points of the knob. With a second metaphor, only uses within 20 points of its knob are shown. Bimodality above 0.555 suggests the uses form two humps. Sentences are quoted from the books for research, a few at a time at the knob; each slip names its source.</p>
+  </details>
+  <details><summary>About: meaning as terrain</summary>
+    <p>When the text around a word hears sound through a metaphor, does the word's meaning flip?</p>
+    <svg id='cuspfig' role='img' aria-label='The cusp: a folded sheet of meaning over a plane of two controls' style='color:var(--pale)' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 420' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><g id='control-plane'><polygon points='122,238 518,238 448,358 52,358' fill='rgba(239,233,220,.06)' stroke-width='2'/><line x1='110' y1='258' x2='506' y2='258' stroke-width='1' stroke-dasharray='8 5'/><line x1='99' y1='278' x2='495' y2='278' stroke-width='1' stroke-dasharray='8 5'/><line x1='87' y1='298' x2='483' y2='298' stroke-width='1' stroke-dasharray='8 5'/><line x1='75' y1='318' x2='471' y2='318' stroke-width='1' stroke-dasharray='8 5'/><line x1='64' y1='338' x2='460' y2='338' stroke-width='1' stroke-dasharray='8 5'/><line x1='188' y1='238' x2='118' y2='358' stroke-width='1' stroke-dasharray='8 5'/><line x1='254' y1='238' x2='184' y2='358' stroke-width='1' stroke-dasharray='8 5'/><line x1='320' y1='238' x2='250' y2='358' stroke-width='1' stroke-dasharray='8 5'/><line x1='386' y1='238' x2='316' y2='358' stroke-width='1' stroke-dasharray='8 5'/><line x1='452' y1='238' x2='382' y2='358' stroke-width='1' stroke-dasharray='8 5'/></g><g id='cusp-region'><polygon points='306,262 304,264 302,266 299,269 296,271 293,274 290,276 287,278 283,281 280,283 276,286 272,288 268,290 264,293 260,295 255,298 251,300 247,302 242,305 237,307 233,310 228,312 223,314 218,317 213,319 207,322 202,324 197,326 192,329 186,331 181,334 175,336 169,338 163,341 158,343 152,346 146,348 140,350 134,353 128,355 121,358 379,358 375,355 372,353 369,350 365,348 362,346 359,343 356,341 353,338 350,336 347,334 345,331 342,329 339,326 337,324 335,322 332,319 330,317 328,314 325,312 323,310 321,307 320,305 318,302 316,300 315,298 313,295 312,293 310,290 309,288 308,286 307,283 306,281 306,278 305,276 305,274 304,271 304,269 305,266 305,264 306,262' fill='rgba(246,198,40,.22)' stroke-width='2'/></g><g id='drop-line'><line x1='306' y1='119' x2='306' y2='262' stroke-width='1' stroke-dasharray='18 4 3 4'/></g><g id='folded-sheet'><polygon points='518,153 471,147 455,166 509,173' fill='#243f8c' stroke-width='1'/><polygon points='471,147 432,140 412,159 455,166' fill='#243f8c' stroke-width='1'/><polygon points='509,173 455,166 438,185 500,193' fill='#243f8c' stroke-width='1'/><polygon points='432,140 402,134 379,152 412,159' fill='#243f8c' stroke-width='1'/><polygon points='455,166 412,159 390,178 438,185' fill='#243f8c' stroke-width='1'/><polygon points='402,134 378,127 355,145 379,152' fill='#243f8c' stroke-width='1'/><polygon points='500,193 438,185 420,205 492,213' fill='#243f8c' stroke-width='1'/><polygon points='378,127 359,121 338,138 355,145' fill='#243f8c' stroke-width='1'/><polygon points='412,159 379,152 354,170 390,178' fill='#243f8c' stroke-width='1'/><polygon points='438,185 390,178 366,197 420,205' fill='#243f8c' stroke-width='1'/><polygon points='359,121 346,114 326,131 338,138' fill='#243f8c' stroke-width='1'/><polygon points='379,152 355,145 330,163 354,170' fill='#243f8c' stroke-width='1'/><polygon points='492,213 420,205 401,224 483,232' fill='#243f8c' stroke-width='1'/><polygon points='346,114 335,108 319,124 326,131' fill='#243f8c' stroke-width='1'/><polygon points='390,178 354,170 327,188 366,197' fill='#243f8c' stroke-width='1'/><polygon points='355,145 338,138 313,155 330,163' fill='#243f8c' stroke-width='1'/><polygon points='420,205 366,197 340,215 401,224' fill='#243f8c' stroke-width='1'/><polygon points='335,108 327,101 314,117 319,124' fill='#243f8c' stroke-width='1'/><polygon points='354,170 330,163 302,180 327,188' fill='#243f8c' stroke-width='1'/><polygon points='338,138 326,131 304,148 313,155' fill='#243f8c' stroke-width='1'/><polygon points='483,232 401,224 381,243 474,252' fill='#243f8c' stroke-width='1'/><polygon points='327,101 320,95 311,110 314,117' fill='#243f8c' stroke-width='1'/><polygon points='366,197 327,188 298,207 340,215' fill='#243f8c' stroke-width='1'/><polygon points='326,131 319,124 301,140 304,148' fill='#243f8c' stroke-width='1'/><polygon points='330,163 313,155 287,172 302,180' fill='#243f8c' stroke-width='1'/><polygon points='401,224 340,215 312,234 381,243' fill='#243f8c' stroke-width='1'/><polygon points='320,95 313,89 308,103 311,110' fill='#2c4b9e' stroke-width='1'/><polygon points='327,188 302,180 271,198 298,207' fill='#243f8c' stroke-width='1'/><polygon points='319,124 314,117 301,133 301,140' fill='#243f8c' stroke-width='1'/><polygon points='474,252 381,243 359,262 465,272' fill='#243f8c' stroke-width='1'/><polygon points='313,155 304,148 281,164 287,172' fill='#243f8c' stroke-width='1'/><polygon points='313,89 305,82 304,96 308,103' fill='#2c4b9e' stroke-width='1'/><polygon points='340,215 298,207 266,225 312,234' fill='#243f8c' stroke-width='1'/><polygon points='314,117 311,110 302,125 301,133' fill='#243f8c' stroke-width='1'/><polygon points='302,180 287,172 258,189 271,198' fill='#243f8c' stroke-width='1'/><polygon points='304,148 301,140 282,156 281,164' fill='#243f8c' stroke-width='1'/><polygon points='381,243 312,234 283,252 359,262' fill='#243f8c' stroke-width='1'/><polygon points='305,82 294,76 296,89 304,96' fill='#2c4b9e' stroke-width='1'/><polygon points='465,272 359,262 337,281 457,291' fill='#243f8c' stroke-width='1'/><polygon points='298,207 271,198 239,216 266,225' fill='#243f8c' stroke-width='1'/><polygon points='311,110 308,103 304,117 302,125' fill='#2c4b9e' stroke-width='1'/><polygon points='287,172 281,164 256,181 258,189' fill='#243f8c' stroke-width='1'/><polygon points='301,140 301,133 287,148 282,156' fill='#33509c' stroke-width='1'/><polygon points='294,76 281,69 285,82 296,89' fill='#2c4b9e' stroke-width='1'/><polygon points='312,234 266,225 232,243 283,252' fill='#243f8c' stroke-width='1'/><polygon points='308,103 304,96 304,110 304,117' fill='#2c4b9e' stroke-width='1'/><polygon points='271,198 258,189 227,207 239,216' fill='#243f8c' stroke-width='1'/><polygon points='359,262 283,252 251,271 337,281' fill='#243f8c' stroke-width='1'/><polygon points='281,69 262,63 268,75 285,82' fill='#2c4b9e' stroke-width='1'/><polygon points='301,133 302,125 294,140 287,148' fill='#33509c' stroke-width='1'/><polygon points='281,164 282,156 261,172 256,181' fill='#33509c' stroke-width='1'/><polygon points='457,291 337,281 313,300 448,311' fill='#243f8c' stroke-width='1'/><polygon points='266,225 239,216 204,233 232,243' fill='#243f8c' stroke-width='1'/><polygon points='304,96 296,89 301,102 304,110' fill='#2c4b9e' stroke-width='1'/><polygon points='262,63 238,56 243,68 268,75' fill='#2c4b9e' stroke-width='1'/><polygon points='258,189 256,181 229,197 227,207' fill='#243f8c' stroke-width='1'/><polygon points='302,125 304,117 301,132 294,140' fill='#33509c' stroke-width='1'/><polygon points='283,252 232,243 196,261 251,271' fill='#243f8c' stroke-width='1'/><polygon points='282,156 287,148 272,164 261,172' fill='#33509c' stroke-width='1'/><polygon points='296,89 285,82 292,95 301,102' fill='#2c4b9e' stroke-width='1'/><polygon points='337,281 251,271 218,289 313,300' fill='#243f8c' stroke-width='1'/><polygon points='238,56 208,50 210,61 243,68' fill='#2c4b9e' stroke-width='1'/><polygon points='239,216 227,207 194,224 204,233' fill='#243f8c' stroke-width='1'/><polygon points='304,117 304,110 306,124 301,132' fill='#33509c' stroke-width='1'/><polygon points='256,181 261,172 239,188 229,197' fill='#33509c' stroke-width='1'/><polygon points='287,148 294,140 285,155 272,164' fill='#33509c' stroke-width='1'/><polygon points='232,243 204,233 167,251 196,261' fill='#243f8c' stroke-width='1'/><polygon points='285,82 268,75 275,87 292,95' fill='#2c4b9e' stroke-width='1'/><polygon points='208,50 169,43 167,54 210,61' fill='#2c4b9e' stroke-width='1'/><polygon points='251,271 196,261 158,279 218,289' fill='#243f8c' stroke-width='1'/><polygon points='227,207 229,197 200,214 194,224' fill='#33509c' stroke-width='1'/><polygon points='304,110 301,102 306,116 306,124' fill='#2c4b9e' stroke-width='1'/><polygon points='261,172 272,164 256,179 239,188' fill='#33509c' stroke-width='1'/><polygon points='294,140 301,132 298,146 285,155' fill='#33509c' stroke-width='1'/><polygon points='268,75 243,68 251,80 275,87' fill='#2c4b9e' stroke-width='1'/><polygon points='169,43 122,37 113,47 167,54' fill='#2c4b9e' stroke-width='1'/><polygon points='204,233 194,224 159,241 167,251' fill='#243f8c' stroke-width='1'/><polygon points='301,102 292,95 301,108 306,116' fill='#2c4b9e' stroke-width='1'/><polygon points='229,197 239,188 216,204 200,214' fill='#33509c' stroke-width='1'/><polygon points='196,261 167,251 128,268 158,279' fill='#243f8c' stroke-width='1'/><polygon points='301,132 306,124 309,138 298,146' fill='#33509c' stroke-width='1'/><polygon points='243,68 210,61 215,72 251,80' fill='#2c4b9e' stroke-width='1'/><polygon points='272,164 285,155 276,170 256,179' fill='#33509c' stroke-width='1'/><polygon points='194,224 200,214 169,230 159,241' fill='#33509c' stroke-width='1'/><polygon points='292,95 275,87 286,100 301,108' fill='#2c4b9e' stroke-width='1'/><polygon points='210,61 167,54 167,65 215,72' fill='#2c4b9e' stroke-width='1'/><polygon points='239,188 256,179 240,195 216,204' fill='#33509c' stroke-width='1'/><polygon points='306,124 306,116 314,129 309,138' fill='#33509c' stroke-width='1'/><polygon points='285,155 298,146 296,161 276,170' fill='#33509c' stroke-width='1'/><polygon points='167,251 159,241 122,257 128,268' fill='#243f8c' stroke-width='1'/><polygon points='275,87 251,80 260,92 286,100' fill='#2c4b9e' stroke-width='1'/><polygon points='200,214 216,204 192,220 169,230' fill='#33509c' stroke-width='1'/><polygon points='167,54 113,47 105,57 167,65' fill='#2c4b9e' stroke-width='1'/><polygon points='306,116 301,108 312,121 314,129' fill='#2c4b9e' stroke-width='1'/><polygon points='256,179 276,170 268,185 240,195' fill='#33509c' stroke-width='1'/><polygon points='298,146 309,138 313,152 296,161' fill='#33509c' stroke-width='1'/><polygon points='159,241 169,230 137,247 122,257' fill='#33509c' stroke-width='1'/><polygon points='251,80 215,72 221,83 260,92' fill='#2c4b9e' stroke-width='1'/><polygon points='216,204 240,195 223,210 192,220' fill='#33509c' stroke-width='1'/><polygon points='301,108 286,100 299,112 312,121' fill='#2c4b9e' stroke-width='1'/><polygon points='276,170 296,161 295,175 268,185' fill='#33509c' stroke-width='1'/><polygon points='309,138 314,129 324,143 313,152' fill='#33509c' stroke-width='1'/><polygon points='215,72 167,65 167,75 221,83' fill='#2c4b9e' stroke-width='1'/><polygon points='169,230 192,220 166,236 137,247' fill='#33509c' stroke-width='1'/><polygon points='286,100 260,92 272,103 299,112' fill='#2c4b9e' stroke-width='1'/><polygon points='240,195 268,185 259,200 223,210' fill='#33509c' stroke-width='1'/><polygon points='314,129 312,121 325,133 324,143' fill='#2c4b9e' stroke-width='1'/><polygon points='296,161 313,152 319,166 295,175' fill='#33509c' stroke-width='1'/><polygon points='167,65 105,57 96,67 167,75' fill='#2c4b9e' stroke-width='1'/><polygon points='192,220 223,210 206,226 166,236' fill='#33509c' stroke-width='1'/><polygon points='260,92 221,83 230,95 272,103' fill='#2c4b9e' stroke-width='1'/><polygon points='268,185 295,175 294,190 259,200' fill='#33509c' stroke-width='1'/><polygon points='312,121 299,112 314,124 325,133' fill='#2c4b9e' stroke-width='1'/><polygon points='313,152 324,143 335,156 319,166' fill='#33509c' stroke-width='1'/><polygon points='221,83 167,75 169,86 230,95' fill='#2c4b9e' stroke-width='1'/><polygon points='223,210 259,200 250,215 206,226' fill='#33509c' stroke-width='1'/><polygon points='299,112 272,103 286,115 314,124' fill='#2c4b9e' stroke-width='1'/><polygon points='295,175 319,166 326,180 294,190' fill='#33509c' stroke-width='1'/><polygon points='324,143 325,133 341,146 335,156' fill='#33509c' stroke-width='1'/><polygon points='167,75 96,67 87,78 169,86' fill='#2c4b9e' stroke-width='1'/><polygon points='259,200 294,190 294,204 250,215' fill='#33509c' stroke-width='1'/><polygon points='272,103 230,95 240,106 286,115' fill='#2c4b9e' stroke-width='1'/><polygon points='319,166 335,156 349,170 326,180' fill='#33509c' stroke-width='1'/><polygon points='325,133 314,124 331,137 341,146' fill='#2c4b9e' stroke-width='1'/><polygon points='230,95 169,86 172,97 240,106' fill='#2c4b9e' stroke-width='1'/><polygon points='294,190 326,180 334,194 294,204' fill='#33509c' stroke-width='1'/><polygon points='314,124 286,115 303,127 331,137' fill='#2c4b9e' stroke-width='1'/><polygon points='335,156 341,146 358,159 349,170' fill='#33509c' stroke-width='1'/><polygon points='169,86 87,78 78,88 172,97' fill='#2c4b9e' stroke-width='1'/><polygon points='326,180 349,170 363,183 334,194' fill='#33509c' stroke-width='1'/><polygon points='286,115 240,106 252,118 303,127' fill='#2c4b9e' stroke-width='1'/><polygon points='341,146 331,137 351,149 358,159' fill='#2c4b9e' stroke-width='1'/><polygon points='240,106 172,97 176,108 252,118' fill='#2c4b9e' stroke-width='1'/><polygon points='349,170 358,159 378,173 363,183' fill='#33509c' stroke-width='1'/><polygon points='331,137 303,127 321,139 351,149' fill='#2c4b9e' stroke-width='1'/><polygon points='172,97 78,88 70,98 176,108' fill='#2c4b9e' stroke-width='1'/><polygon points='358,159 351,149 372,162 378,173' fill='#2c4b9e' stroke-width='1'/><polygon points='303,127 252,118 266,129 321,139' fill='#2c4b9e' stroke-width='1'/><polygon points='252,118 176,108 181,119 266,129' fill='#2c4b9e' stroke-width='1'/><polygon points='351,149 321,139 342,151 372,162' fill='#2c4b9e' stroke-width='1'/><polygon points='176,108 70,98 61,109 181,119' fill='#2c4b9e' stroke-width='1'/><polygon points='321,139 266,129 282,141 342,151' fill='#2c4b9e' stroke-width='1'/><polygon points='266,129 181,119 187,130 282,141' fill='#2c4b9e' stroke-width='1'/><polygon points='181,119 61,109 52,119 187,130' fill='#2c4b9e' stroke-width='1'/></g><g id='fold-edges'><polyline points='306,119 305,114 305,114 304,114 304,114 305,115 305,116 306,117 306,118 307,119 308,120 309,122 310,123 312,124 313,126 315,127 316,129 318,130 320,132 321,133 323,135 325,137 328,138 330,140 332,142 335,143 337,145 339,147 342,148 345,150 347,152 350,154 353,155 356,157 359,159 362,161 365,162 369,164 372,166 375,168 379,170' stroke-width='2'/><polyline points='306,119 304,129 302,134 299,139 296,143 293,147 290,151 287,155 283,158 280,162 276,166 272,169 268,173 264,176 260,179 255,183 251,186 247,189 242,193 237,196 233,199 228,202 223,205 218,209 213,212 207,215 202,218 197,221 192,224 186,227 181,230 175,233 169,236 163,239 158,242 152,245 146,248 140,251 134,254 128,257 121,260' stroke-width='2'/></g><g id='jump-path'><polyline points='82,100 96,101 109,102 122,103 135,104 148,106 161,107 174,108 187,110 200,111 213,113 226,114 240,116 253,118 266,120 279,122 292,124 305,127 318,130 331,135 344,142' stroke='#f6c628' stroke-width='3'/><polyline points='347,148 347,266' stroke='#f6c628' stroke-width='3' stroke-dasharray='8 5'/><polygon points='347,266 343,256 352,256' fill='#f6c628' stroke='#f6c628' stroke-width='1'/><polyline points='347,266 354,266 361,267 368,268 375,268 382,269 389,270 396,270 403,271 410,272 417,272 424,273 431,273 438,274 446,275' stroke='#f6c628' stroke-width='3'/><polygon points='446,275 435,279 436,269' fill='#f6c628' stroke='#f6c628' stroke-width='1'/></g></svg>
+    <p>René Thom showed that when something rests in stable states and is pushed by two controls, its sudden changes take the shape of a folded sheet: the cusp. Away from the fold, change is smooth. Inside it, two states exist at once, and at the fold's edge the state drops from one sheet to the other.</p><p>Here the sheets are a word's senses, and the controls are the metaphors the surrounding text hears sound through. Jean Petitot asks for "algorithms for reconstructing their diversity": this page is one, rebuilding a word's senses from its uses.</p><p class="cite">Jean Petitot, <i>Morphogenesis of Meaning</i>, trans. Franson Manjali (Bern: Peter Lang, 2004). René Thom, <i>Structural Stability and Morphogenesis</i> (1972).</p>
+  </details>
+</div>
+<aside class="sentwrap" id="sentwrap"><h2 id="h5">Sentences at the knob</h2><div id="list"></div><button class="btn" id="morebtn" type="button">Show 20</button></aside>
+<div class="stats pill" id="stats"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ART={event:"AN EVENT",wave:"A WAVE",sensation:"A SENSATION",object:"AN OBJECT",flux:"A FLUX",music:"MUSIC",voice:"A VOICE"};
+const MET=p=>"SOUND IS "+(ART[p]||p.toUpperCase());
+let HEAT=true,STACK=true,G3=null,D,W="tone",dial=.5,P=1,Q=-1,q2=.85,BK="",M=0,K=2,SPLIT=false,SHOW=4;const BW=.1,BW2=.2;
+// u = [dial(onomatopoeia), x, sense2, sid, book, dial per metaphor[7], sense3, sentence, x(BERT), sense2(BERT)]
+const dl=u=>u[5][P], xi=u=>M?u[8]:u[1], s2=u=>M?u[9]:u[2], KK=()=>M?2:K, sk=u=>KK()==3?u[6]:(s2(u)?0:1);
+const CV=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();let SCC=["#e0307a","#141414","#5f5e59"],INK="#141414";
+const SC=k=>SCC[k], PC=k=>["#e0307a","#13234f","#8f8e88"][k];
+const HOT=[[0,[204,202,194]],[.25,[143,142,136]],[.45,[44,95,216]],[.64,[76,199,106]],[.82,[255,210,63]],[1,[255,79,154]]];
+function HP(t){for(let i=1;i<HOT.length;i++)if(t<=HOT[i][0]){const [a,ca]=HOT[i-1],[b,cb]=HOT[i],f=(t-a)/(b-a);return `rgb(${ca.map((x,k)=>Math.round(x+(cb[k]-x)*f)).join(",")})`}return "rgb(255,241,246)"}
+// thermal camera: splat each use into a coarse grid, then print the grid as halftone dots coloured by heat
+let HSIG="";
+function heatDraw(U,X,yk,Wd,H){const sig=["F",W,P,Q,q2,BK,M,K,HEAT,SPLIT,Wd,H,HOT[0][1].join(","),U.length].join("|");if(sig==HSIG)return;HSIG=sig;const c=$("heatc"),dpr=Math.min(2,devicePixelRatio||1);c.width=Math.round(Wd*dpr);c.height=Math.round(H*dpr);const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,Wd,H);if(!HEAT)return;
+  const cs=5,gw=Math.ceil(Wd/cs),gh=Math.ceil(H/cs),G=new Float32Array(gw*gh),R=8,ker=[];
+  for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++)ker.push([dx,dy,Math.exp(-(dx*dx+dy*dy)/(2*3.2*3.2))]);
+  for(const u of U){const gx=Math.round(X(dl(u))/cs),gy=Math.round(yk(u)/cs);for(const [dx,dy,w] of ker){const a=gx+dx,b=gy+dy;if(a>=0&&b>=0&&a<gw&&b<gh)G[b*gw+a]+=w}}
+  let mx=0;for(const v of G)if(v>mx)mx=v;if(!mx)return;
+  for(let b=0;b<gh;b++)for(let a=0;a<gw;a++){const v=G[b*gw+a]/mx;if(v<.05)continue;const t=Math.pow(v,.7);x.fillStyle=HP(t);x.globalAlpha=.35+.65*t;x.beginPath();x.arc(a*cs+cs/2,b*cs+cs/2,cs*(.22+.5*t),0,7);x.fill()}}
+// SENTENCES come from the back end a few at a time (the slips at the knob), never as one file.
+// On your own computer (localhost) the page asks the local test Worker; online, the Cloudflare Worker.
+const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"http://localhost:8787":"https://cusp-sentences.ujstinechno.workers.dev";
+const SENT=new Map();let SQ=0,SERR="",SERRT=0;
+function wantSentences(w,ids){const miss=[...new Set(ids)].filter(id=>!SENT.has(w+"|"+id));if(!miss.length)return;
+  if(SERR&&Date.now()-SERRT<30000)return;clearTimeout(SQ);
+  SQ=setTimeout(()=>{fetch(API+"/?w="+encodeURIComponent(w)+"&ids="+miss.slice(0,20).join(","))
+    .then(r=>{if(r.status==429)throw new Error("busy");if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(j=>{for(const id of miss.slice(0,20))SENT.set(w+"|"+id,j.s[id]??null);SERR="";draw()})
+    .catch(e=>{SERR=e.message=="busy"?"Too many requests just now: wait a minute and move the knob again.":"The sentences are resting for now; the score still works. Try again later.";SERRT=Date.now();draw()})},300)}
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return ((h>>>0)%1000)/1000};
+function pick(U){return U.filter(u=>{const b=D.books[u[4]];
+  if(BK){const [t,v]=BK.split(":");if(t=="g"&&b[1]!=+v)return false;if(t=="f"&&b[2]!=+v)return false}
+  if(M&&u[8]==null)return false;if(Q>=0&&Math.abs(u[5][Q]-q2)>BW2)return false;return true})}
+function shares(U,k,nb=10,min=4){const s=Array.from({length:nb},()=>[0,0]);for(const u of U){const b=Math.min(nb-1,Math.floor(dl(u)*nb));s[b][0]++;s[b][1]+=sk(u)==k?1:0}return s.map(([n,a])=>n>=min?a/n:null)}
+function bc(xs){const n=xs.length;if(n<4)return null;const m=xs.reduce((a,b)=>a+b,0)/n;let m2=0,m3=0,m4=0;for(const x of xs){const d=x-m;m2+=d*d;m3+=d*d*d;m4+=d*d*d*d}
+  m2/=n;m3/=n;m4/=n;if(!m2)return null;const g=m3/m2**1.5,k=m4/m2**2-3;return (g*g+1)/(k+3*(n-1)**2/((n-2)*(n-3)))}
+function segs(id,opts,get,set){const el=$(id);el.innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${get()==v}">${esc(l)}</button>`).join("");
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;set(+b.dataset.v);for(const x of el.children)x.setAttribute("aria-pressed",x.dataset.v==get());draw()}}
+const WORDS=()=>Object.entries(D.words).filter(([w,d])=>d.u.length>=100);
+function words(){$("words").innerHTML=WORDS().map(([w,d])=>`<button type="button" data-w="${esc(w)}" aria-pressed="${w==W}">${esc(w)} <small>${d.u.length}</small></button>`).join("")}
+$("words").onclick=e=>{const b=e.target.closest("button");if(!b)return;W=b.dataset.w;SHOW=4;words();draw()};
+function mets(){$("mets").innerHTML=D.poles.map((p,k)=>`<button type="button" data-k="${k}" aria-pressed="${k==P}" title="${esc(MET(p[0])+" · "+p[1])}">${esc((ART[p[0]]||p[0]).toLowerCase())}<small>${esc(p[1])}</small></button>`).join("");
+  $("m2").innerHTML=`<option value="-1">none</option>`+D.poles.map((p,k)=>k==P?"":`<option value="${k}"${k==Q?" selected":""}>${MET(p[0])}</option>`).join("");
+  $("dlab").textContent="Mix: "+MET(D.poles[P][0])}
+$("mets").onclick=e=>{const b=e.target.closest("button");if(!b)return;P=+b.dataset.k;if(Q==P){Q=-1;$("dial2").disabled=true}mets();draw()};
+$("m2").onchange=e=>{Q=+e.target.value;$("dial2").disabled=Q<0;draw()};
+$("dial").oninput=e=>{dial=+e.target.value;draw()};$("dial2").oninput=e=>{q2=+e.target.value;draw()};
+$("morebtn").onclick=()=>{SHOW=SHOW==4?20:4;draw()};
+function names(d){if(KK()==3)return d.senses3.map((ws,k)=>[k,["Sense nearest the sound words","Second sense","Third sense"][k],ws]);
+  if(M&&d.ctx)return [[0,"Sense nearer the sound words",d.ctx.sound],[1,"The other sense",d.ctx.other]];
+  return [[0,"Sense nearer the sound words",d.sound],[1,"The other sense",d.other]]}
+
+// STACKED SHEETS: each sense is a sheet seen at an angle, stacked like the cusp's folded surface.
+// Along each sheet: the mix, dry (back left) to wet (right). Across it: how firmly a use takes that sense;
+// borderline uses sit at the edges facing the other sheet. The knob is a plane cutting through every sheet.
+function stackDraw(d,U,k3,nm,s,Wd,H){
+  const p={l:34,r:20,t:46,b:62},w=Wd-p.l-p.r,av=H-p.t-p.b;
+  const by=Math.min(av/(k3+(k3-1)*.6),w*.24),gap=k3>1?Math.min((av-by*k3)/(k3-1),by*1.15):0,bx=-by*.7,Lu=w+bx,ox=p.l-bx,t0=p.t+(av-(by*k3+gap*(k3-1)))/2;
+  const oy=k=>t0+k*(by+gap);G3={ox,Lu,bx,by,gap,k3,oy:[...Array(k3).keys()].map(oy)};
+  const P2=(k,u,v)=>[ox+u*Lu+v*bx,oy(k)+v*by],pt=q=>q.map(z=>z.toFixed(1)).join(",");
+  const vv=u=>{const k=sk(u);if(k3==3)return .1+.8*hash(u[3]);const f=Math.min(2.5,Math.abs(xi(u)))/2.5;return k==0?.95-.85*f:.05+.85*f};
+  const poly=(k,u0,u1,v0,v1)=>[P2(k,u0,v0),P2(k,u1,v0),P2(k,u1,v1),P2(k,u0,v1)].map(pt).join(" ");
+  let g="";const last=k3-1;
+  for(let k=k3-1;k>=0;k--){
+    g+=`<polygon points="${poly(k,0,1,0,1)}" fill="${INK}" fill-opacity=".035" stroke="${INK}" stroke-opacity=".45" stroke-width="1"/>`;
+    for(let j=1;j<5;j++){const a=P2(k,0,j/5),b=P2(k,1,j/5);g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${INK}" stroke-opacity=".14" stroke-dasharray="6 5"/>`}
+    for(let j=1;j<10;j++){const a=P2(k,j/10,0),b=P2(k,j/10,1);g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${INK}" stroke-opacity=".14" stroke-dasharray="6 5"/>`}
+    g+=`<polygon points="${poly(k,Math.max(0,dial-BW),Math.min(1,dial+BW),0,1)}" fill="${INK}" fill-opacity=".07"/>`;
+    const L=P2(k,0,0);g+=`<text x="${L[0]+6}" y="${L[1]-8}" font-size="13" fill="${SC(k)}">${esc(nm[k][1].toLowerCase())}: ${esc((nm[k][2]||[]).slice(0,3).join(", "))}</text>`}
+  // the knob: a plane standing through all sheets
+  const A=P2(0,dial,0),B=P2(0,dial,1),C=P2(last,dial,1),D0=P2(last,dial,0);
+  g+=`<polygon points="${[A,D0,C,B].map(pt).join(" ")}" fill="${SC(0)}" fill-opacity=".06"/>`;
+  for(let k=0;k<k3;k++){const a=P2(k,dial,0),b=P2(k,dial,1);g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${SC(0)}" stroke-width="1.6"/>`}
+  g+=`<line x1="${A[0]}" y1="${A[1]}" x2="${D0[0]}" y2="${D0[1]}" stroke="${SC(0)}" stroke-width="1" stroke-dasharray="14 4 3 4"/><line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="${SC(0)}" stroke-width="1" stroke-dasharray="14 4 3 4"/>`;
+  g+=U.map(u=>{const inb=Math.abs(dl(u)-dial)<=BW,q=P2(sk(u),dl(u),vv(u));return `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${inb?2.6:2}" fill="${SC(sk(u))}" opacity="${inb?.95:(HEAT?.16:.35)}"/>`}).join("");
+  // the mix along the front edge of the lowest sheet
+  for(let t=0;t<=10;t++){const a=P2(last,t/10,1);g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${a[0]}" y2="${a[1]+(t%5?4:8)}" stroke="${INK}" stroke-opacity=".6"/>`;
+    if(t%5==0)g+=`<text x="${a[0]}" y="${a[1]+22}" text-anchor="${t?t==10?"end":"middle":"start"}" font-size="12" fill="${INK}">${t==0?"dry":t==10?"wet":"50%"}</text>`}
+  {const a=P2(last,.72,1);g+=`<text x="${a[0]}" y="${a[1]+22}" font-size="12" fill="${INK}" opacity=".75">${esc(MET(D.poles[P][0]).toLowerCase())} →</text>`}
+  {const a=P2(0,0,0),b=P2(0,0,1);g+=`<text transform="translate(${((a[0]+b[0])/2-14).toFixed(1)} ${((a[1]+b[1])/2).toFixed(1)}) rotate(-62)" text-anchor="middle" font-size="11" fill="${INK}" opacity=".7">firm ↔ borderline</text>`}
+  const s10=Array.from({length:k3},(_,k)=>shares(U,k)),mixed=[...Array(10).keys()].filter(b=>s10.every(x=>x[b]==null||x[b]<=.75)&&s10.some(x=>x[b]!=null));
+  if(mixed.length){const a=P2(0,Math.min(...mixed)/10,0),b=P2(0,(Math.max(...mixed)+1)/10,0),y=a[1]-24;g+=`<path d="M${a[0]},${y+6}V${y}H${b[0]}V${y+6}" fill="none" stroke="${INK}" stroke-width="1.5"/><text x="${(a[0]+b[0])/2}" y="${y-4}" text-anchor="middle" font-size="12" fill="${INK}">senses mixed</text>`}
+  s.innerHTML=g;
+  // heat, drawn in each sheet's own plane (the canvas is sheared to match), one grid per sense, one shared scale
+  const c=$("heatc"),dpr=Math.min(2,devicePixelRatio||1),sig=["S",W,P,Q,q2,BK,M,K,HEAT,Wd,H,HOT[0][1].join(","),U.length].join("|");if(sig==HSIG)return;HSIG=sig;
+  c.width=Math.round(Wd*dpr);c.height=Math.round(H*dpr);const x=c.getContext("2d");x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);if(!HEAT)return;
+  const cs=5,gw=Math.ceil(Lu/cs),gh=Math.ceil(by/cs),R=8,ker=[];for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++)ker.push([dx,dy,Math.exp(-(dx*dx+dy*dy)/(2*3.2*3.2))]);
+  const Gs=Array.from({length:k3},()=>new Float32Array(gw*gh));
+  for(const u of U){const k=sk(u),G=Gs[k],gx=Math.round(dl(u)*Lu/cs),gy=Math.round(vv(u)*by/cs);for(const [dx,dy,w] of ker){const a=gx+dx,b=gy+dy;if(a>=0&&b>=0&&a<gw&&b<gh)G[b*gw+a]+=w}}
+  let mx=0;for(const G of Gs)for(const v of G)if(v>mx)mx=v;if(!mx)return;
+  for(let k=k3-1;k>=0;k--){const G=Gs[k];x.setTransform(dpr,0,dpr*bx/by,dpr,dpr*ox,dpr*oy(k));
+    for(let b=0;b<gh;b++)for(let a=0;a<gw;a++){const v=G[b*gw+a]/mx;if(v<.05)continue;const t=Math.pow(v,.7);x.fillStyle=HP(t);x.globalAlpha=.35+.65*t;x.beginPath();x.arc(a*cs+cs/2,b*cs+cs/2,cs*(.22+.5*t),0,7);x.fill()}}
+  x.globalAlpha=1}
+function draw(){
+  SCC=["--s0","--s1","--s2"].map(CV);INK=CV("--pale");{const f=CV("--far");if(f.startsWith("#"))HOT[0][1]=[1,3,5].map(k=>parseInt(f.slice(k,k+2),16))}
+  const d=D.words[W],U=pick(d.u),k3=KK();$("title").textContent=W;
+  $("senses").innerHTML=names(d).map(([k,l,ws])=>`<div class="sense"><h3><i style="background:${SC(k)}"></i>${l}</h3><p>Words around it: ${esc((ws||[]).join(", ")||"—")}</p></div>`).join("");
+  const s=$("plot"),Wd=s.clientWidth,H=s.clientHeight,p={l:46,r:10,t:20,b:110},iw=Wd-p.l-p.r,X=a=>p.l+a*iw;
+  const strip=52,gap=18,lh=(H-p.t-p.b-gap*(k3-1))/k3,top=k=>p.t+k*(lh+gap);
+  const nm=names(d);
+  if(STACK){stackDraw(d,U,k3,nm,s,Wd,H)}else{G3=null;
+  let g=`<rect x="${X(dial-BW)}" y="${p.t-8}" width="${2*BW*iw}" height="${H-p.t-p.b+8}" fill="${INK}" opacity=".08"/>`;
+  const sh=Array.from({length:k3},(_,k)=>shares(U,k,20,3));
+  for(let k=0;k<k3;k++){const y0=top(k),cy=y0+lh/2;
+    const v=sh[k].map((x,i,a)=>{const w=[a[i-1],x,a[i+1]].filter(z=>z!=null);return w.length?w.reduce((m,z)=>m+z,0)/w.length:0});
+    const up=v.map((x,i)=>[X((i+.5)/20),cy-x*lh*.52]),dn=v.map((x,i)=>[X((i+.5)/20),cy+x*lh*.52]).reverse();
+    const path=pts=>pts.map((q,i)=>i?(()=>{const a=pts[i-1];const mx=(a[0]+q[0])/2;return `C${mx},${a[1]} ${mx},${q[1]} ${q[0]},${q[1]}`})():`M${q[0]},${q[1]}`).join("");
+    if(!HEAT)g+=`<path d="${path([[X(0),cy],...up,[X(1),cy]])}L${dn.map(q=>q.join(",")).join("L")}Z" fill="${INK}" opacity=".11"/>`;
+    for(let j=0;j<5;j++){const y=y0+lh*(.1+j*.2);g+=`<line x1="${p.l}" x2="${p.l+iw}" y1="${y}" y2="${y}" stroke="${INK}" stroke-width=".5" opacity=".22"/>`}
+    g+=`<text x="${p.l+4}" y="${y0+13}" font-size="13" fill="${SC(k)}">${esc(nm[k][1].toLowerCase())}: ${esc((nm[k][2]||[]).slice(0,3).join(", "))}</text>`}
+  // Y axis label, rotated, along the left edge
+  g+=`<text transform="translate(16 ${p.t+(H-p.t-p.b)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="${INK}" opacity=".75">which sense, and how firmly</text>`;
+  const yk=u=>{const k=sk(u);if(k3==3)return top(k)+lh*(.12+.76*hash(u[3]));const f=Math.min(2.5,Math.abs(xi(u)))/2.5;
+    return k==0?top(0)+lh*(.95-.85*f):top(1)+lh*(.05+.85*f)};
+  g+=U.map(u=>{const inb=Math.abs(dl(u)-dial)<=BW;return `<rect x="${(X(dl(u))-2.5).toFixed(1)}" y="${(yk(u)-2.5).toFixed(1)}" width="5" height="5" fill="${SC(sk(u))}" opacity="${inb?.95:(HEAT?.18:.32)}"/>`}).join("");
+  // X axis: the mix, 0–100%
+  const ay=H-p.b+10;g+=`<line x1="${p.l}" x2="${p.l+iw}" y1="${ay}" y2="${ay}" stroke="${INK}" opacity=".6"/>`;
+  for(let t=0;t<=100;t+=10){const x=X(t/100);g+=`<line x1="${x}" x2="${x}" y1="${ay}" y2="${ay+(t%50?4:8)}" stroke="${INK}" opacity=".6"/>`;if(t%50==0)g+=`<text x="${x}" y="${ay+21}" text-anchor="${t?t==100?"end":"middle":"start"}" font-size="12" fill="${INK}">${t==0?"dry":t==100?"wet":"50%"}</text>`}
+  g+=`<text x="${p.l+iw/2}" y="${ay+21}" dx="${iw*.18}" font-size="12" fill="${INK}" opacity=".75">${esc(MET(D.poles[P][0]).toLowerCase())} →</text>`;
+  const sy=ay+40,SY=v=>sy+strip-v*strip;
+  g+=`<line x1="${p.l}" x2="${p.l+iw}" y1="${sy+strip}" y2="${sy+strip}" stroke="${INK}" opacity=".3"/><text x="${p.l+2}" y="${sy-4}" font-size="12" fill="${INK}" opacity=".75">share of uses in the sense nearer the sound words${SPLIT&&!BK?", by genre":""}</text>`;
+  const line=(sv,dash,lab)=>{const qq=sv.map((v,k)=>v==null?null:[X((k+.5)/10),SY(v)]).filter(Boolean);if(!qq.length)return "";const l=qq[qq.length-1];
+    return `<polyline points="${qq.map(z=>z.join(",")).join(" ")}" fill="none" stroke="${SC(0)}" stroke-width="1.6" ${dash?`stroke-dasharray="${dash}"`:""}/>`+(lab?`<text x="${Math.min(l[0]+4,Wd-80)}" y="${l[1]-4}" font-size="11" fill="${INK}">${esc(lab)}</text>`:"")};
+  if(SPLIT&&!BK)D.genres.forEach((gn,k)=>{const sub=U.filter(u=>D.books[u[4]][1]==k);if(sub.length>=20)g+=line(shares(sub,0),["","6 4","2 3"][k%3],gn)});else g+=line(shares(U,0),"","");
+  const s10=Array.from({length:k3},(_,k)=>shares(U,k)),mixed=[...Array(10).keys()].filter(b=>s10.every(x=>x[b]==null||x[b]<=.75)&&s10.some(x=>x[b]!=null));
+  if(mixed.length){const a=X(Math.min(...mixed)/10),b=X((Math.max(...mixed)+1)/10),y=p.t-8;g+=`<path d="M${a},${y+6}V${y}H${b}V${y+6}" fill="none" stroke="${INK}" stroke-width="1.5"/><text x="${(a+b)/2}" y="${y-4}" text-anchor="middle" font-size="12" fill="${INK}">senses mixed</text>`}
+  g+=`<line x1="${X(dial)}" x2="${X(dial)}" y1="${p.t-8}" y2="${ay}" stroke="${SC(0)}" stroke-width="1.4"/>`;
+  s.innerHTML=g;heatDraw(U,X,yk,Wd,H);}
+  const band=U.filter(u=>Math.abs(dl(u)-dial)<=BW),sh0=band.length?band.filter(u=>sk(u)==0).length/band.length:0;
+  $("stats").innerHTML=`<div><b>${band.length}</b>uses at the knob</div><div><b>${Math.round(sh0*100)}%</b>in the sense nearer the sound words</div><div><b>${U.length.toLocaleString()}</b>uses shown${Q>=0?" (with the second metaphor near its knob)":""}</div>`;
+  const B=bc(band.map(xi)),A=bc(U.map(xi));
+  $("stats2").innerHTML=k3==2?`<div><b>${B==null?"—":B.toFixed(2)}</b>bimodality at the knob</div><div><b>${A==null?"—":A.toFixed(2)}</b>bimodality, all uses shown</div>${M&&d.ctx?`<div><b>${Math.round(d.ctx.agree*100)}%</b>same sense as your library's sort</div>`:""}`:"";
+  const ex=band.slice().sort((a,b)=>Math.abs(dl(a)-dial)-Math.abs(dl(b)-dial)).slice(0,SHOW);
+  const re=new RegExp(`(?<![\\w-])(${W=="color"?"colou?r":W.replace(/-/g,"\\-")})(?![\\w-])`,"i");
+  $("list").innerHTML=ex.length?ex.map(u=>{const b=D.books[u[4]];return `<div class="use" style="border-color:${PC(sk(u))}">${(t=>t===undefined?`<span class="wait">…</span>`:t===null?"(sentence not found)":esc(t).replace(re,"<em>$1</em>"))(SENT.get(W+"|"+u[3]))}<small>${esc(b[0])} · ${esc(D.genres[b[1]])} · ${esc(D.fields[b[2]])} · ${esc(nm[sk(u)][1].toLowerCase())}</small></div>`}).join(""):`<p class="lead">No uses at this setting.</p>`;
+  if(SERR)$("list").insertAdjacentHTML("afterbegin",`<p class="lead">${esc(SERR)}</p>`);wantSentences(W,ex.map(u=>u[3]));
+  $("morebtn").textContent=SHOW==4?"Show 20":"Show 4";$("morebtn").hidden=band.length<=4}
+$("plot").addEventListener("regrind",()=>{if(D)draw()});
+// drag anywhere on the score to move the knob (click still works); redraws at most once per frame
+{const pl=$("plot");let dragging=false,queued=false;
+ const at=e=>{const r=pl.getBoundingClientRect();let a=(e.clientX-r.left-46)/(r.width-56);
+   if(G3){const X0=e.clientX-r.left,Y0=e.clientY-r.top;let k=0;for(let j=0;j<G3.k3;j++)if(Y0>=G3.oy[j]-G3.gap/2)k=j;const v=Math.max(0,Math.min(1,(Y0-G3.oy[k])/G3.by));a=(X0-G3.ox-v*G3.bx)/G3.Lu}
+   dial=Math.max(0,Math.min(1,Math.round(a*100)/100));$("dial").value=dial;
+   if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw()})}};
+ pl.style.touchAction="pan-y";pl.style.cursor="ew-resize";
+ pl.addEventListener("pointerdown",e=>{dragging=true;pl.setPointerCapture(e.pointerId);at(e)});
+ pl.addEventListener("pointermove",e=>{if(dragging)at(e)});
+ const end=e=>{dragging=false;try{pl.releasePointerCapture(e.pointerId)}catch(_){}};
+ pl.addEventListener("pointerup",end);pl.addEventListener("pointercancel",end);}
+fetch("cusp.json").then(r=>r.json()).then(d=>{D=d;
+  {const c=document.createElement("canvas").getContext("2d");c.font=getComputedStyle($("title")).font;$("ghost").textContent=WORDS().map(x=>x[0]).sort((a,b)=>c.measureText(b).width-c.measureText(a).width)[0]}
+  words();mets();
+  $("books").innerHTML=`<option value="">All books</option><optgroup label="Genre">${D.genres.map((g,k)=>`<option value="g:${k}">${esc(g)}</option>`).join("")}</optgroup><optgroup label="Field">${D.fields.map((f,k)=>`<option value="f:${k}">${esc(f)}</option>`).join("")}</optgroup>`;
+  $("books").onchange=e=>{BK=e.target.value;draw()};
+  segs("k",[[2,"Two"],[3,"Three"]],()=>K,v=>K=v);
+  $("split").onchange=e=>{SPLIT=e.target.checked;draw()};
+  segs("sview",[[1,"Stacked sheets"],[0,"Flat"]],()=>STACK?1:0,v=>{STACK=!!v;HSIG=""});
+  $("heat").onchange=e=>{HEAT=e.target.checked;draw()};
+  if(Object.values(D.words).some(w=>w.ctx))segs("reader",[[0,"Your library"],[1,"General English"]],()=>M,v=>{M=v});else $("readg").hidden=true;
+  draw();new ResizeObserver(()=>draw()).observe($("plot"))}).catch(e=>{$("stats").textContent="Could not load the uses: "+e.message});
+}
+
+{const GROUNDS=[["paper","#efeee9","Paper"],["blush","#f2dcd6","Blush"],["sky","#dbe6f1","Sky"],["blue","#1b3a8c","Bird blue"],["moss","#24392f","Moss"],["night","#131312","Night"]];
+ let g="paper";try{const v=localStorage.getItem("ear-ground");if(GROUNDS.some(x=>x[0]==v))g=v}catch(e){}
+ const el=document.getElementById("grounds"),apply=()=>{document.documentElement.dataset.ground=g;try{localStorage.setItem("ear-ground",g)}catch(e){}
+   el.innerHTML=GROUNDS.map(([v,c,l])=>`<button type="button" data-v="${v}" aria-pressed="${v==g}"><i class="sw" style="background:${c}"></i>${l}</button>`).join("");
+   const p=document.getElementById("plot");if(p&&p.innerHTML)p.dispatchEvent(new Event("regrind"))};
+ el.onclick=e=>{const b=e.target.closest("button");if(!b)return;g=b.dataset.v;apply();window.dispatchEvent(new Event("resize"))};apply();
+ const ob=document.getElementById("optbtn"),bar=document.getElementById("bar"),sb=document.getElementById("sentbtn"),sw=document.getElementById("sentwrap");
+ const set=(b,p,on,cls)=>{p.hidden=!on;b.setAttribute("aria-expanded",on);document.body.classList.toggle(cls,on)};
+ const narrow=innerWidth<900;set(ob,bar,!narrow,"opt-open");set(sb,sw,!narrow,"sent-open");
+ ob.onclick=()=>set(ob,bar,bar.hidden,"opt-open");sb.onclick=()=>set(sb,sw,sw.hidden,"sent-open");}
+</script>
+</body>
+</html>
